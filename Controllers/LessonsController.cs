@@ -46,5 +46,24 @@ namespace EdzőteremApi.Controllers
                 return StatusCode(500, new { message = "Hiba történt a lesson felvitele közben", error = ex.Message});
             }
         }
+
+        [HttpGet("allLessons")]
+
+        public async Task<IActionResult> GetAllLessons()
+        {
+            try
+            {
+                var lessons = await _context.Lessons.ToListAsync();
+                if(lessons.Count == 0)
+                {
+                    return NotFound(new { result = "Nincs elérhető rekord"}); 
+                }
+                return StatusCode(200, new { result = "Sikeres lekérés", lessons });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, new { message = "Hiba történt a rekordok lekérdezése közben", error = ex.Message });
+            }
+        }
     }
 }

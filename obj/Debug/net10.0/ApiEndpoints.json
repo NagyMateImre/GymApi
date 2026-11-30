@@ -77,5 +77,21 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.MemberLessonController",
+    "Method": "Postmemberlesson",
+    "RelativePath": "memberlesson/assignLesson",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newMemberLessonDTO",
+        "Type": "Edz\u0151teremApi.Models.DTO.NewMemberLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

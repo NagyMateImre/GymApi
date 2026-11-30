@@ -142,6 +142,38 @@
           }
         }
       }
+    },
+    "/memberlesson/assignLesson": {
+      "post": {
+        "tags": [
+          "MemberLesson"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMemberLessonDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMemberLessonDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewMemberLessonDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -178,6 +210,19 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "NewMemberLessonDTO": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lessonId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -221,6 +266,9 @@
   "tags": [
     {
       "name": "Lessons"
+    },
+    {
+      "name": "MemberLesson"
     }
   ]
 }

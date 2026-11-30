@@ -4,6 +4,7 @@ using Google.Protobuf.WellKnownTypes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Asn1.Mozilla;
 using Org.BouncyCastle.Crypto.Paddings;
 using ZstdSharp.Unsafe;
 
@@ -33,7 +34,8 @@ namespace EdzőteremApi.Controllers
                     Name = newLessonDTO.Name,
                     Trainer = newLessonDTO.Trainer,
                     DurationMinutes = newLessonDTO.DurationMinutes,
-                    Level = newLessonDTO.Level
+                    Level = newLessonDTO.Level,
+                    RegTime = DateTime.Now
                 };
 
                 _context.Lessons.Add(newLesson);
@@ -43,7 +45,7 @@ namespace EdzőteremApi.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Hiba történt a lesson felvitele közben", error = ex.Message});
+                return StatusCode(500, new { message = "Hiba történt a lesson felvitele közben", error = ex.Message, innerError = ex.InnerException?.Message});
             }
         }
 
@@ -62,7 +64,7 @@ namespace EdzőteremApi.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Hiba történt a rekordok lekérdezése közben", error = ex.Message });
+                return StatusCode(500, new { message = "Hiba történt a rekordok lekérdezése közben", error = ex.Message, innerError = ex.InnerException?.Message });
             }
         }
 
@@ -72,7 +74,7 @@ namespace EdzőteremApi.Controllers
         {
             try
             {
-                var lesson = _context.Lessons.FirstOrDefaultAsync(s => s.Id == id);
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(s => s.Id == id);
                 if(lesson == null)
                 {
                     return StatusCode(404, new { result = "Nincs ilyen id-val rendelkező lesson" });
@@ -81,7 +83,7 @@ namespace EdzőteremApi.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Hiba történt a lekérdezés során", error = ex.Message });
+                return StatusCode(500, new { message = "Hiba történt a lekérdezés során", error = ex.Message, innerError = ex.InnerException?.Message });
             }
         }
 
@@ -107,7 +109,28 @@ namespace EdzőteremApi.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Hiba a lekérdezés során", error = ex.Message });
+                return StatusCode(500, new { message = "Hiba a lekérdezés során", error = ex.Message, innerError = ex.InnerException?.Message });
+            }
+        }
+
+        [HttpDelete("deleteLesson")]
+
+        public async Task<IActionResult> DeleteLesson([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(s => s.Id == id);
+                if(lesson == null)
+                {
+                    return StatusCode(404, new { result = "Nem található lesson" });
+                }
+                _context.Lessons.Remove(lesson);
+                await _context.SaveChangesAsync();
+                return StatusCode(200, new { result = "Sikeres törlés" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba történt a lekérés során", error = ex.Message, innerError = ex.InnerException?.Message });
             }
         }
     }

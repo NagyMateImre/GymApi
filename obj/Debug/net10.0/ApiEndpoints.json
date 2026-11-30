@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.LessonsController",
+    "Method": "GetAllLessons",
+    "RelativePath": "Lessons/allLessons",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.LessonsController",
+    "Method": "NewLesson",
+    "RelativePath": "Lessons/newLessons",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newLessonDTO",
+        "Type": "Edz\u0151teremApi.Models.DTO.NewLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

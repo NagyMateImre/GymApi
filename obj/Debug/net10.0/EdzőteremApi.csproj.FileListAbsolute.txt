@@ -151,3 +151,4 @@ C:\Users\NagyMI\source\repos\EdzőteremNyilvantartoApi\EdzőteremApi\obj\Debug\n
 C:\Users\NagyMI\source\repos\EdzőteremNyilvantartoApi\EdzőteremApi\obj\Debug\net10.0\EdzőteremApi.pdb
 C:\Users\NagyMI\source\repos\EdzőteremNyilvantartoApi\EdzőteremApi\obj\Debug\net10.0\EdzőteremApi.genruntimeconfig.cache
 C:\Users\NagyMI\source\repos\EdzőteremNyilvantartoApi\EdzőteremApi\obj\Debug\net10.0\ref\EdzőteremApi.dll
+C:\Users\NagyMI\source\repos\EdzőteremNyilvantartoApi\EdzőteremApi\obj\Debug\net10.0\EdzőteremApi.sourcelink.json

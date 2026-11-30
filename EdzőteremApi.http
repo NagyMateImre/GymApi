@@ -1,0 +1,6 @@
+@EdzőteremApi_HostAddress = http://localhost:5098
+
+GET {{EdzőteremApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

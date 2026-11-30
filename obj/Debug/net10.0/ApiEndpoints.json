@@ -93,5 +93,21 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.MemberLessonController",
+    "Method": "DeleteMembesLessons",
+    "RelativePath": "memberlesson/deleteLessons",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newMemberLessonDTO",
+        "Type": "Edz\u0151teremApi.Models.DTO.NewMemberLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

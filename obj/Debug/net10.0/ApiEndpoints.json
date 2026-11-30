@@ -40,5 +40,26 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.LessonsController",
+    "Method": "UpdateLessons",
+    "RelativePath": "Lessons/update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "updateLessonDTO",
+        "Type": "Edz\u0151teremApi.Models.DTO.UpdateLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

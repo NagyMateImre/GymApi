@@ -84,5 +84,31 @@ namespace EdzőteremApi.Controllers
                 return StatusCode(500, new { message = "Hiba történt a lekérdezés során", error = ex.Message });
             }
         }
+
+        [HttpPut("update")]
+
+        public async Task<IActionResult> UpdateLessons([FromQuery] Guid id,[FromBody] UpdateLessonDTO updateLessonDTO)
+        {
+            try
+            {
+                var lessons = await _context.Lessons.FirstOrDefaultAsync(s => s.Id == id);
+                if(lessons == null)
+                {
+                    StatusCode(404, new { result = "Nincs ilyen Id-val rendelkező rekord" });
+                }
+
+                lessons.Name = updateLessonDTO.Name ?? lessons.Name ;
+                lessons.Trainer = updateLessonDTO.Trainer ?? lessons.Trainer;
+                lessons.DurationMinutes = updateLessonDTO.DurationMinutes ?? lessons.DurationMinutes;
+                lessons.Level = updateLessonDTO.Level ?? lessons.Level;
+
+                await _context.SaveChangesAsync();
+                return StatusCode(200, new { result = "Sikeres módositás történt", lessons });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba a lekérdezés során", error = ex.Message });
+            }
+        }
     }
 }

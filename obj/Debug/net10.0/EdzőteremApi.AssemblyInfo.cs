@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EdzőteremApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73511569f2a96b61efd4ff5d7780d48ed2c6e69f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86f562202ec2e5c0b2296b32b459fd4890415761")]
 [assembly: System.Reflection.AssemblyProductAttribute("EdzőteremApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EdzőteremApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

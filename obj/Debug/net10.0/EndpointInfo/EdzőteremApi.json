@@ -206,6 +206,40 @@
           }
         }
       }
+    },
+    "/memberlesson/allMembersAllLessons": {
+      "get": {
+        "tags": [
+          "MemberLesson"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/memberlesson/memberAndLessons": {
+      "get": {
+        "tags": [
+          "MemberLesson"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {

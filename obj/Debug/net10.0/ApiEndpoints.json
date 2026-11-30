@@ -80,6 +80,16 @@
   },
   {
     "ContainingType": "Edz\u0151teremApi.Controllers.MemberLessonController",
+    "Method": "GetAll",
+    "RelativePath": "memberlesson/allMembersAllLessons",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.MemberLessonController",
     "Method": "Postmemberlesson",
     "RelativePath": "memberlesson/assignLesson",
     "HttpMethod": "POST",
@@ -106,6 +116,22 @@
         "Name": "newMemberLessonDTO",
         "Type": "Edz\u0151teremApi.Models.DTO.NewMemberLessonDTO",
         "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.MemberLessonController",
+    "Method": "GetMemberWithLessons",
+    "RelativePath": "memberlesson/memberAndLessons",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []

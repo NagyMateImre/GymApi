@@ -2,6 +2,7 @@
 using EdzőteremApi.Models;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using System.Text.Json.Serialization;
 
 namespace EdzőteremApi
 {
@@ -11,19 +12,20 @@ namespace EdzőteremApi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddDbContext<GymdbContext>
             (options =>
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!)
             );
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            });
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapScalarApiReference();

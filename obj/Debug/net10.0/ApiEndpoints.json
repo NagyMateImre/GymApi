@@ -11,6 +11,22 @@
   },
   {
     "ContainingType": "Edz\u0151teremApi.Controllers.LessonsController",
+    "Method": "GetById",
+    "RelativePath": "Lessons/ById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Edz\u0151teremApi.Controllers.LessonsController",
     "Method": "NewLesson",
     "RelativePath": "Lessons/newLessons",
     "HttpMethod": "POST",

@@ -56,13 +56,32 @@ namespace EdzőteremApi.Controllers
                 var lessons = await _context.Lessons.ToListAsync();
                 if(lessons.Count == 0)
                 {
-                    return NotFound(new { result = "Nincs elérhető rekord"}); 
+                    return StatusCode(404,new { result = "Nincs elérhető rekord"}); 
                 }
                 return StatusCode(200, new { result = "Sikeres lekérés", lessons });
             }
             catch (Exception ex)
             {
-                return StatusCode(404, new { message = "Hiba történt a rekordok lekérdezése közben", error = ex.Message });
+                return StatusCode(500, new { message = "Hiba történt a rekordok lekérdezése közben", error = ex.Message });
+            }
+        }
+
+        [HttpGet("ById")]
+
+        public async Task<IActionResult> GetById([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = _context.Lessons.FirstOrDefaultAsync(s => s.Id == id);
+                if(lesson == null)
+                {
+                    return StatusCode(404, new { result = "Nincs ilyen id-val rendelkező lesson" });
+                }
+                return StatusCode(200, new { result = "Sikeres Lekérés Id alapján", lesson });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba történt a lekérdezés során", error = ex.Message });
             }
         }
     }
